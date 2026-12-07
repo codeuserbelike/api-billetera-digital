@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: billetera-postgres
+    environment:
+      POSTGRES_DB: billetera_db
+      POSTGRES_USER: billetera
+      POSTGRES_PASSWORD: billetera_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U billetera -d billetera_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: billetera-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/billetera_db
+      DB_USER: billetera
+      DB_PASSWORD: billetera_secret
+      JWT_SECRET: local-docker-secret-key-at-least-32-bytes-long-2026
+
+volumes:
+  postgres_data:
