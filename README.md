@@ -1,4 +1,6 @@
-# API Billetera Digital
+﻿# API Billetera Digital
+
+[![CI](https://github.com/codeuserbelike/api-billetera-digital/actions/workflows/ci.yml/badge.svg)](https://github.com/codeuserbelike/api-billetera-digital/actions/workflows/ci.yml)
 
 API REST para la gestión de una billetera digital desarrollada con **Java 21** y **Spring Boot**. Permite el registro e inicio de sesión con **JWT**, creación de cuentas de ahorro, depósitos, retiros, transferencias atómicas entre cuentas y consulta de historial paginado con filtros por fecha.
 
@@ -160,3 +162,4 @@ api-billetera-digital/
 - Implementar llaves de idempotencia (`Idempotency-Key`) para evitar cargos duplicados en reintentos de red.
 - Agregar `spring-boot-starter-actuator` y métricas para observabilidad en producción.
 - Configurar despliegue continuo hacia AWS ECS/RDS (ver [docs/DEPLOY_AWS.md](docs/DEPLOY_AWS.md)).
+
